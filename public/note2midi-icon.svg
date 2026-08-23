@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Note2MIDI music note icon</title>
+  <rect x="24" y="24" width="464" height="464" rx="142" fill="#182640"/>
+  <g fill="#ffffff">
+    <ellipse cx="207" cy="365" rx="76" ry="54" transform="rotate(-16 207 365)"/>
+    <path d="M250 350V112h44v238z"/>
+    <path d="M272 111c78 12 130 55 139 122-34-31-80-50-139-51z"/>
+  </g>
+</svg>

@@ -2,7 +2,9 @@
 
 **A free, local-first sheet music to MIDI converter with optional AI-assisted error correction.**
 
-![Note2MIDI: sheet music to MIDI, locally](public/og.png)
+<p align="center">
+  <img src="public/note2midi-icon.svg" alt="Note2MIDI music note icon" width="112">
+</p>
 
 Note2MIDI accepts printed sheet-music PDFs and images, runs [Audiveris](https://github.com/Audiveris/audiveris) on the user's computer, validates the resulting MusicXML, exposes every recognized note in an editable piano roll, and exports a real Standard MIDI File. No account, API key, or cloud service is needed for the normal workflow.
 
