@@ -1,9 +1,7 @@
 declare module "cloudflare:workers" {
-  export const env: { DB?: D1Database };
+  export const env: Record<string, never>;
 }
 
 interface Fetcher {
   fetch(request: Request): Promise<Response>;
 }
-
-type D1Database = object;
