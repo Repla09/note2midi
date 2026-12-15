@@ -155,7 +155,7 @@ Official references used for the integration:
 | `GEMINI_MODEL` | `gemini-3.7-flash` | Optional model override |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical URL for social metadata |
 
-Do not expose the bridge to an untrusted network. If the web UI is hosted separately, explicitly add that trusted HTTPS origin to `NOTE2MIDI_ALLOWED_ORIGINS` while keeping the bridge on loopback.
+Do not expose the bridge to an untrusted network. The bridge refuses browser requests from any other origin. If the web UI is hosted separately, explicitly add that trusted HTTPS origin to `NOTE2MIDI_ALLOWED_ORIGINS` while keeping the bridge on loopback.
 
 ## Tests
 
