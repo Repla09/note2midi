@@ -71,10 +71,16 @@ function partInfoMap(root: Record<string, any>): Map<string, PartInfo> {
   return result;
 }
 
+/** Additive meters group beats with plus signs, for example "3+2". */
+function beatCount(value: unknown, fallback: number): number {
+  const groups = textValue(value).split("+").map((group) => Number(group));
+  return groups.every((group) => Number.isInteger(group) && group > 0) ? groups.reduce((sum, group) => sum + group, 0) : fallback;
+}
+
 function timeSignatureFrom(attributes: any, previous: TimeSignature): TimeSignature {
   const time = asArray(attributes?.time)[0];
   if (!time) return previous;
-  const numerator = numeric(time.beats, previous.numerator);
+  const numerator = beatCount(time.beats, previous.numerator);
   const denominator = numeric(time["beat-type"], previous.denominator);
   return numerator > 0 && denominator > 0 ? { numerator, denominator } : previous;
 }
