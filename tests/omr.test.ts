@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import { chmod } from "node:fs/promises";
 import test, { before } from "node:test";
+import { fileURLToPath } from "node:url";
 import request from "supertest";
 import { app } from "../server/index";
 
 before(async () => {
   const fake = new URL("./fixtures/fake-audiveris", import.meta.url);
   await chmod(fake, 0o755);
-  process.env.AUDIVERIS_COMMAND = fake.pathname;
-  process.env.NOTE2MIDI_FAKE_MUSICXML = new URL("./fixtures/two-page.musicxml", import.meta.url).pathname;
+  process.env.AUDIVERIS_COMMAND = fileURLToPath(fake);
+  process.env.NOTE2MIDI_FAKE_MUSICXML = fileURLToPath(new URL("./fixtures/two-page.musicxml", import.meta.url));
 });
 
 async function scan(name: string, type: string, bytes: Uint8Array) {
