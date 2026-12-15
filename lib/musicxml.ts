@@ -137,7 +137,7 @@ export function parseMusicXml(xml: string, source?: StructuredScore["source"]): 
   const partInfo = partInfoMap(root);
   const tracksById = new Map<string, ScoreTrack>();
   const measures: ScoreMeasure[] = [];
-  let detectedTempo = 120;
+  let firstTempo: { measureIndex: number; bpm: number } | undefined;
 
   parts.forEach((part: any, partIndex) => {
     const partId = String(part["@id"] ?? `P${partIndex + 1}`);
@@ -154,7 +154,10 @@ export function parseMusicXml(xml: string, source?: StructuredScore["source"]): 
       time = timeSignatureFrom(attributes, time);
       key = keySignatureFrom(attributes, key);
       if (measureIndex > 0 && measure.print?.["@new-page"] === "yes") page += 1;
-      detectedTempo = directionTempo(measure) ?? detectedTempo;
+      if (!firstTempo || measureIndex < firstTempo.measureIndex) {
+        const bpm = directionTempo(measure);
+        if (bpm !== undefined) firstTempo = { measureIndex, bpm };
+      }
 
       const measureId = `measure-${measureIndex + 1}`;
       const cursors = new Map<number, number>();
@@ -251,7 +254,7 @@ export function parseMusicXml(xml: string, source?: StructuredScore["source"]): 
     id: `score-${Date.now().toString(36)}`,
     title: extractTitle(root),
     composer: extractComposer(root),
-    tempo: Math.max(20, Math.min(400, detectedTempo)),
+    tempo: Math.max(20, Math.min(400, firstTempo?.bpm ?? 120)),
     ppq: 480,
     source,
     measures,

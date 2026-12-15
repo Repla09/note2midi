@@ -208,7 +208,7 @@ Audiveris references: [repository](https://github.com/Audiveris/audiveris), [5.1
 
 - OMR is probabilistic. Dense orchestral scores, handwritten notation, tablature, contemporary notation, skewed photographs, and poor scans may need substantial correction.
 - The internal editor preserves the core note/timing/staff data needed for MIDI, but it is not a full notation engraver. Lyrics, articulations, dynamics, ornaments, tuplets, pedal marks, and layout are not editable.
-- One global tempo is exported. Mid-score tempo maps are not currently retained.
+- One global tempo is exported: the first one marked in the score. Mid-score tempo maps are not currently retained.
 - Recognition confidence is not uniformly exported by Audiveris, so suspicious measures are primarily detected through structural timing checks.
 - Preview playback uses lightweight Web Audio oscillators, not sampled instruments.
 - Gemini suggestions can be wrong. They are advisory and must be reviewed by the user.
