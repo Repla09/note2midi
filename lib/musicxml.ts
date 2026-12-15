@@ -90,13 +90,24 @@ function expectedBeats(time: TimeSignature): number {
   return time.numerator * (4 / time.denominator);
 }
 
+const BEAT_UNIT_QUARTERS: Record<string, number> = {
+  breve: 8, whole: 4, half: 2, quarter: 1, eighth: 1 / 2, "16th": 1 / 4, "32nd": 1 / 8, "64th": 1 / 16,
+};
+
+/** Quarter notes in one metronome beat, including augmentation dots. */
+function beatUnitQuarters(metronome: any): number {
+  const base = BEAT_UNIT_QUARTERS[textValue(asArray(metronome?.["beat-unit"])[0], "quarter")] ?? 1;
+  const dots = asArray(metronome?.["beat-unit-dot"]).length;
+  return base * (2 - 1 / 2 ** dots);
+}
+
 function directionTempo(measure: any): number | undefined {
   for (const direction of asArray(measure.direction)) {
     const soundTempo = numeric(direction?.sound?.["@tempo"], NaN);
     if (Number.isFinite(soundTempo) && soundTempo > 0) return soundTempo;
     for (const type of asArray(direction?.["direction-type"])) {
       const bpm = numeric(type?.metronome?.["per-minute"], NaN);
-      if (Number.isFinite(bpm) && bpm > 0) return bpm;
+      if (Number.isFinite(bpm) && bpm > 0) return bpm * beatUnitQuarters(type.metronome);
     }
   }
   return undefined;
