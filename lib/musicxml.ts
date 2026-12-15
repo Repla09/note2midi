@@ -198,7 +198,8 @@ export function parseMusicXml(xml: string, source?: StructuredScore["source"]): 
         const pitch = item.pitch;
         const step = textValue(pitch?.step).toUpperCase() as PitchStep;
         const octave = numeric(pitch?.octave, NaN);
-        const alter = numeric(pitch?.alter, 0);
+        // MIDI note numbers are whole semitones; adding zero turns -0 into 0.
+        const alter = Math.max(-2, Math.min(2, Math.trunc(numeric(pitch?.alter, 0)))) + 0;
         if (!PITCH_STEPS.includes(step) || !Number.isInteger(octave) || durationBeats <= 0) continue;
         const ties = asArray(item.tie).map((tie: any) => tie?.["@type"]);
         const note: ScoreNote = {
