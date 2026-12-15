@@ -32,11 +32,23 @@ function mergeTiedNotes(notes: ScoreNote[]): Array<Pick<ScoreNote, "midi" | "sta
   return merged;
 }
 
+function timeSignatureChanges(score: StructuredScore, ppq: number): Array<{ ticks: number; timeSignature: [number, number] }> {
+  const changes: Array<{ ticks: number; timeSignature: [number, number] }> = [];
+  for (const { startBeat, timeSignature: { numerator, denominator } } of score.measures) {
+    const last = changes.at(-1)?.timeSignature;
+    if (last?.[0] === numerator && last[1] === denominator) continue;
+    if (numerator > 255 || !Number.isInteger(Math.log2(denominator))) continue;
+    changes.push({ ticks: Math.round(startBeat * ppq), timeSignature: [numerator, denominator] });
+  }
+  return changes;
+}
+
 export function generateMidi(score: StructuredScore): Uint8Array {
   const midi = new Midi();
   midi.name = score.title;
   midi.header.name = score.title;
   midi.header.setTempo(score.tempo);
+  midi.header.timeSignatures.push(...timeSignatureChanges(score, midi.header.ppq));
 
   for (const scoreTrack of score.tracks) {
     if (scoreTrack.muted) continue;

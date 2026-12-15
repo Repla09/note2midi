@@ -18,7 +18,7 @@ AI Assist is deliberately secondary. When enabled, it sends only a user-selected
 - Structural validation for pitch/MIDI range, durations, references, measure timing, signatures, and inappropriate same-pitch overlaps
 - Piano-roll editing: select, drag, resize, add, delete, repitch, change octave/accidental/duration/start time, move between staves, edit chords, add/remove tracks, and change tempo
 - In-browser preview playback
-- Multi-track MIDI export with chords, tempo, timing, velocity, programs, and merged tie chains
+- Multi-track MIDI export with chords, tempo, time signatures, timing, velocity, programs, and merged tie chains
 - MIDI round-trip verification with `@tonejs/midi` before download
 - Optional Gemini review of one selected region and one selected measure, with accept/reject/manual-edit workflow
 - Responsive, keyboard-accessible controls and explicit loading/error/empty states
