@@ -179,6 +179,12 @@ export function pitchLabel(note: Pick<ScoreNote, "step" | "octave" | "alter">): 
   return `${note.step}${accidental}${note.octave}`;
 }
 
+/** Default zero-based MIDI channel for the nth melodic track; channel 10 (index 9) is reserved for percussion. */
+export function melodicChannel(index: number): number {
+  const channel = index % 15;
+  return channel < 9 ? channel : channel + 1;
+}
+
 export function measureForBeat(score: StructuredScore, beat: number): ScoreMeasure | undefined {
   return score.measures.find((measure, index) => {
     const next = score.measures[index + 1];

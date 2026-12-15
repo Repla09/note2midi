@@ -8,6 +8,7 @@ import {
   PITCH_STEPS,
   createDemoScore,
   measureForBeat,
+  melodicChannel,
   midiToPitch,
   pitchLabel,
   pitchToMidi,
@@ -219,7 +220,7 @@ export function Note2MidiApp() {
   function addTrack() {
     if (!score) return;
     const id = `track-${crypto.randomUUID()}`;
-    setScore({ ...score, tracks: [...score.tracks, { id, name: `Track ${score.tracks.length + 1}`, partId: `P${score.tracks.length + 1}`, staff: 1, channel: score.tracks.length % 16, program: 0, muted: false, notes: [], rests: [] }] });
+    setScore({ ...score, tracks: [...score.tracks, { id, name: `Track ${score.tracks.length + 1}`, partId: `P${score.tracks.length + 1}`, staff: 1, channel: melodicChannel(score.tracks.length), program: 0, muted: false, notes: [], rests: [] }] });
     setActiveTrackId(id);
   }
 
