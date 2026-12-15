@@ -3,6 +3,7 @@ import JSZip from "jszip";
 import { XMLParser } from "fast-xml-parser";
 import {
   PITCH_STEPS,
+  melodicChannel,
   pitchToMidi,
   structuredScoreSchema,
   type KeySignature,
@@ -64,7 +65,7 @@ function partInfoMap(root: Record<string, any>): Map<string, PartInfo> {
     result.set(id, {
       id,
       name: textValue(part["part-name"], `Part ${result.size + 1}`),
-      channel: Math.max(0, Math.min(15, numeric(midiInstrument?.["midi-channel"], result.size + 1) - 1)),
+      channel: Math.max(0, Math.min(15, numeric(midiInstrument?.["midi-channel"], melodicChannel(result.size) + 1) - 1)),
       program: Math.max(0, Math.min(127, numeric(midiInstrument?.["midi-program"], 1) - 1)),
     });
   }
@@ -158,7 +159,7 @@ export function parseMusicXml(xml: string, source?: StructuredScore["source"]): 
 
   parts.forEach((part: any, partIndex) => {
     const partId = String(part["@id"] ?? `P${partIndex + 1}`);
-    const info = partInfo.get(partId) ?? { id: partId, name: `Part ${partIndex + 1}`, channel: partIndex % 16, program: 0 };
+    const info = partInfo.get(partId) ?? { id: partId, name: `Part ${partIndex + 1}`, channel: melodicChannel(partIndex), program: 0 };
     let divisions = 1;
     let time: TimeSignature = { numerator: 4, denominator: 4 };
     let key: KeySignature | undefined;
