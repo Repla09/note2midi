@@ -78,6 +78,12 @@ export function verifyMidi(bytes: Uint8Array): { tracks: number; notes: number; 
   };
 }
 
+/** Turns a score title into a file name, keeping letters and digits from any script. */
+export function midiFileName(title: string): string {
+  const name = title.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase();
+  return `${name || "note2midi"}.mid`;
+}
+
 export function downloadMidi(score: StructuredScore): void {
   const bytes = generateMidi(score);
   verifyMidi(bytes);
@@ -85,7 +91,7 @@ export function downloadMidi(score: StructuredScore): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${score.title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "note2midi"}.mid`;
+  link.download = midiFileName(score.title);
   document.body.append(link);
   link.click();
   link.remove();
