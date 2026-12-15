@@ -212,6 +212,7 @@ Audiveris references: [repository](https://github.com/Audiveris/audiveris), [5.1
 - Recognition confidence is not uniformly exported by Audiveris, so suspicious measures are primarily detected through structural timing checks.
 - Preview playback uses lightweight Web Audio oscillators, not sampled instruments.
 - Gemini suggestions can be wrong. They are advisory and must be reviewed by the user.
+- Quarter tones are imported as the nearest whole semitone toward the natural note.
 
 ## Privacy and disclaimers
 
