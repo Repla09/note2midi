@@ -3,7 +3,16 @@ import type { StructuredScore, ValidationIssue } from "./score";
 const EPSILON = 0.03;
 
 function issue(code: string, severity: ValidationIssue["severity"], message: string, context: Partial<ValidationIssue> = {}): ValidationIssue {
-  return { id: `${code}-${context.measureId ?? context.noteId ?? context.trackId ?? Math.random().toString(36).slice(2)}`, code, severity, message, ...context };
+  return { id: `${code}-${context.noteId ?? context.measureId ?? context.trackId ?? "score"}`, code, severity, message, ...context };
+}
+
+function withUniqueIds(issues: ValidationIssue[]): ValidationIssue[] {
+  const seen = new Map<string, number>();
+  return issues.map((item) => {
+    const count = (seen.get(item.id) ?? 0) + 1;
+    seen.set(item.id, count);
+    return count === 1 ? item : { ...item, id: `${item.id}#${count}` };
+  });
 }
 
 export function validateScore(score: StructuredScore): ValidationIssue[] {
@@ -73,7 +82,7 @@ export function validateScore(score: StructuredScore): ValidationIssue[] {
     }
   }
 
-  return issues;
+  return withUniqueIds(issues);
 }
 
 export function validationSummary(issues: ValidationIssue[]): { errors: number; warnings: number; label: string } {
