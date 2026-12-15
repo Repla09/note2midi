@@ -46,7 +46,11 @@ function allowedOrigin(origin: string | undefined): boolean {
 
 app.use((request, response, next) => {
   const origin = request.headers.origin;
-  if (origin && allowedOrigin(origin)) {
+  if (!allowedOrigin(origin)) {
+    response.status(403).json({ error: "This origin is not allowed to use the local bridge." });
+    return;
+  }
+  if (origin) {
     response.setHeader("Access-Control-Allow-Origin", origin);
     response.setHeader("Vary", "Origin");
     response.setHeader("Access-Control-Allow-Headers", "Content-Type");
